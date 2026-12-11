@@ -55,19 +55,6 @@ const experience = [
 const projects = [
   {
     index: "01",
-    title: "Health xAI",
-    type: "AI SYSTEM",
-    description:
-      "A wellness intelligence system that turns Apple Health signals into personalized daily guidance using a generative AI pipeline.",
-    image: "/HealthxAI_logo.png",
-    details: [
-      ["Input", "Apple Health biometrics"],
-      ["System", "Contextual insight pipeline"],
-      ["Stack", "Swift · Flask · Python · Claude"],
-    ],
-  },
-  {
-    index: "02",
     title: "Melanoma Detection",
     type: "COMPUTER VISION",
     description:
@@ -80,7 +67,7 @@ const projects = [
     ],
   },
   {
-    index: "03",
+    index: "02",
     title: "Connect Four Prediction",
     type: "PREDICTIVE MODELING",
     description:
@@ -92,20 +79,6 @@ const projects = [
       ["Stack", "Python · Jupyter · ML"],
     ],
     github: "https://github.com/dhruv-khatri/Connect-4-Prediction",
-  },
-  {
-    index: "04",
-    title: "Breast Cancer Detection",
-    type: "CLASSIFICATION",
-    description:
-      "A diagnostic classification model that distinguishes malignant and benign tumors from cell-nuclei features.",
-    image: "/Breast_cancer_detection_logo.png",
-    details: [
-      ["Input", "Tumor cell features"],
-      ["Task", "Binary classification"],
-      ["Stack", "Scikit-learn · Python"],
-    ],
-    github: "https://github.com/dhruv-khatri/Breast-Cancer-Detection",
   },
 ]
 
@@ -554,6 +527,22 @@ export default function Portfolio() {
                 <Capability icon={<Dna size={18} />} title="Computational Biology" items="Genomics · Single-cell · Protein design" />
                 <Capability icon={<Database size={18} />} title="Data Systems" items="Python · R · SQL · HPC · Cloud" />
                 <Capability icon={<Code2 size={18} />} title="Software Engineering" items="APIs · Pipelines · Visualization" />
+              </div>
+
+              <div className="mt-10 border-t border-white/[0.08] pt-8" aria-labelledby="education-heading">
+                <h3 id="education-heading" className="mb-5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-slate-300">
+                  Education
+                </h3>
+                <div className="space-y-6">
+                  <div>
+                    <h4 className="text-[15px] font-medium text-slate-200">The University of Texas at Austin</h4>
+                    <p className="mt-2 text-sm leading-6 text-slate-400">M.S. Data Science</p>
+                  </div>
+                  <div>
+                    <h4 className="text-[15px] font-medium text-slate-200">University of California San Diego</h4>
+                    <p className="mt-2 text-sm leading-6 text-slate-400">B.S. Bioengineering: Bioinformatics</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
