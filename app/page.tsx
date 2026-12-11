@@ -382,7 +382,7 @@ export default function Portfolio() {
               Dhruv Khatri
             </p>
             <h1 className="max-w-3xl text-3xl font-medium leading-[1.05] tracking-[-0.04em] text-slate-300 sm:text-5xl lg:text-[58px]">
-              Building computational systems for biological discovery.
+              Advancing biological discovery through generative AI and scalable systems.
             </h1>
             <p className="mt-8 max-w-2xl text-base leading-7 text-slate-400 md:text-lg">
               Computational biology and machine learning applied to scientific discovery.
@@ -411,7 +411,7 @@ export default function Portfolio() {
             className="border-l border-white/[0.08] pl-6"
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">Current focus</p>
-            {["Applied machine learning", "Computational biology", "Scalable research systems"].map((item) => (
+            {["Generative modeling", "Reliable ML systems", "Scalable data engineering"].map((item) => (
               <div key={item} className="flex items-center gap-3 border-b border-white/[0.06] py-4 text-sm text-slate-400">
                 <span className="h-1 w-1 rounded-full bg-steel-300" />
                 {item}
@@ -430,22 +430,24 @@ export default function Portfolio() {
           <SectionLabel index="01">Profile</SectionLabel>
           <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
             <h2 className="max-w-sm text-3xl font-medium tracking-[-0.03em] text-slate-100 md:text-4xl">
-              Applying computation to biomedical and biological research.
+              Bringing together machine learning, data engineering, and scientific research.
             </h2>
             <div className="max-w-3xl">
               <p className="text-xl leading-8 text-slate-300 md:text-2xl md:leading-10">
-                I develop computational and machine-learning systems for biomedical research, combining expertise in
-                computer science, data engineering, and molecular biology.
+                I’m a Research Scientist at Eli Lilly working on generative AI for antibody design, ML model optimization
+                and evaluation, and scalable data infrastructure. My interests span machine learning, data engineering,
+                and software development, with a focus on building useful systems for scientific discovery.
               </p>
               <p className="mt-7 max-w-2xl leading-7 text-slate-400">
-                My work focuses on scalable biological data analysis, AI-driven discovery, genomics, and predictive
-                modeling.
+                My academic background includes bioengineering and bioinformatics at UC San Diego and data science at
+                UT Austin. At UCSD, I conducted research in cancer genomics and single-cell analysis, and co-authored a
+                Nature Methods publication on AmpliconSuite, a workflow for analyzing focal amplifications in cancer genomes.
               </p>
               <div className="mt-12 grid gap-px bg-white/[0.06] sm:grid-cols-3">
                 {[
-                  ["Domain", "Biology + Healthcare"],
-                  ["Methods", "ML + Statistical Modeling"],
-                  ["Output", "Models + Data Systems"],
+                  ["Focus", "AI + Machine Learning"],
+                  ["Methods", "Modeling + Data Engineering"],
+                  ["Output", "Software + Scalable Systems"],
                 ].map(([label, value]) => (
                   <div key={label} className="bg-ink-950 p-5">
                     <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">{label}</p>
