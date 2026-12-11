@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { motion, useReducedMotion } from "framer-motion"
+import { motion } from "framer-motion"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -23,28 +24,28 @@ const navigation = ["about", "experience", "projects", "contact"]
 const experience = [
   {
     period: "2025 — Present",
-    role: "Scientist",
+    role: "Research Scientist",
     company: "Eli Lilly and Company",
     description:
-      "Working on Artificial Intelligence, Machine Learning, and Bioinformatics for Large Molecule Discovery.",
+      "Generative AI for antibody design, ML model optimization and evaluation, and scalable data infrastructure for biological discovery.",
   },
   {
     period: "2024 — Present",
-    role: "Research Assistant",
+    role: "Researcher",
     company: "Bafna Lab · UC San Diego",
     description:
       "Studying ecDNA and gene knockout results across cancer cell lines. Building co-amplification networks and statistical analysis tools.",
   },
   {
     period: "Summer 2024",
-    role: "Research & Development Intern",
+    role: "Data Science Intern",
     company: "Eli Lilly and Company",
     description:
       "Applied AI and computational methods to protein design and engineering for early large-molecule discovery.",
   },
   {
     period: "2023 — 2024",
-    role: "Research Assistant",
+    role: "Researcher",
     company: "Rana Lab · UC San Diego School of Medicine",
     description:
       "Developed single-cell RNA-seq pipelines, analyzed TCGA and GTEx datasets, and optimized bioinformatics workflows for HPC environments.",
@@ -176,6 +177,8 @@ function NeuralBackground({ activeSection }: { activeSection: string }) {
           layer: column,
         }
       })
+
+      if (reduceMotion) draw()
     }
 
     const handlePointer = (event: PointerEvent) => {
@@ -270,17 +273,19 @@ function NeuralBackground({ activeSection }: { activeSection: string }) {
       }
 
       frame += 1
-      animationFrame = window.requestAnimationFrame(draw)
+      if (!reduceMotion) animationFrame = window.requestAnimationFrame(draw)
     }
 
     resize()
     handleScroll()
     window.addEventListener("resize", resize)
-    window.addEventListener("pointermove", handlePointer)
-    window.addEventListener("pointerdown", handlePointer)
-    document.documentElement.addEventListener("pointerleave", handlePointerLeave)
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    draw()
+    if (!reduceMotion) {
+      window.addEventListener("pointermove", handlePointer)
+      window.addEventListener("pointerdown", handlePointer)
+      document.documentElement.addEventListener("pointerleave", handlePointerLeave)
+      window.addEventListener("scroll", handleScroll, { passive: true })
+      draw()
+    }
 
     return () => {
       window.cancelAnimationFrame(animationFrame)
@@ -306,6 +311,7 @@ function SectionLabel({ index, children }: { index: string; children: ReactNode 
 }
 
 export default function Portfolio() {
+  const reduceMotion = useReducedMotion()
   const [activeSection, setActiveSection] = useState("home")
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -324,7 +330,7 @@ export default function Portfolio() {
   }, [])
 
   const scrollToSection = (section: string) => {
-    document.getElementById(section)?.scrollIntoView({ behavior: "smooth" })
+    document.getElementById(section)?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth" })
     setMenuOpen(false)
   }
 
@@ -390,9 +396,9 @@ export default function Portfolio() {
       <section id="home" className="relative z-10 flex min-h-screen items-center px-5 pb-16 pt-28 md:px-8">
         <div className="mx-auto grid w-full max-w-7xl gap-14 lg:grid-cols-[1fr_340px] lg:items-end">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: reduceMotion ? 0 : 0.7 }}
             className="max-w-4xl"
           >
             <div className="mb-7 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-steel-300">
@@ -426,9 +432,9 @@ export default function Portfolio() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.7 }}
+            transition={{ delay: reduceMotion ? 0 : 0.3, duration: reduceMotion ? 0 : 0.7 }}
             className="border-l border-white/[0.08] pl-6"
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">Current focus</p>
@@ -487,10 +493,10 @@ export default function Portfolio() {
               {experience.map((item, index) => (
                 <motion.article
                   key={`${item.company}-${item.period}`}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
-                  transition={{ delay: index * 0.05 }}
+                  transition={reduceMotion ? { duration: 0 } : { delay: index * 0.05 }}
                   className="group grid gap-4 border-t border-white/[0.08] py-7 sm:grid-cols-[140px_1fr]"
                 >
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-steel-200">
@@ -505,6 +511,38 @@ export default function Portfolio() {
                   </div>
                 </motion.article>
               ))}
+
+              <div className="mt-10 border-t border-white/[0.08] pt-8" aria-labelledby="publications-heading">
+                <h3 id="publications-heading" className="mb-5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-slate-300">
+                  Publications
+                </h3>
+                <article className="border border-white/[0.08] bg-ink-900/70 p-5 sm:p-6">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel-200">
+                    Nature Methods · 2026
+                  </p>
+                  <h4 className="mt-4 text-xl font-medium leading-snug tracking-[-0.02em] text-slate-100">
+                    <a
+                      href="https://www.nature.com/articles/s41592-026-03264-x"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-start gap-4 transition-colors hover:text-steel-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-steel-200"
+                    >
+                      <span>AmpliconSuite: an end-to-end workflow for analyzing focal amplifications in cancer genomes</span>
+                      <ArrowUpRight size={20} className="mt-1 shrink-0" aria-hidden="true" />
+                    </a>
+                  </h4>
+                  <p className="mt-4 text-sm leading-6 text-slate-400">
+                    Jens Luebeck, Ted Liefeld, Ivy Tsz-Lo Wong, Edwin Huang, Forrest Kim, Bhargavi Dameracharla,
+                    Michael Chan, Rohil Ahuja, Kyra Fetter, <strong className="font-medium text-slate-200">Dhruv Khatri</strong>, et al.
+                  </p>
+                  <p className="mt-4 text-sm leading-6 text-slate-400">
+                    Volume 23, pages 2141–2146 · Published <time dateTime="2026-10-16">16 October 2026</time>
+                  </p>
+                  <p className="mt-2 break-words font-mono text-[11px] leading-5 text-slate-400">
+                    DOI: 10.1038/s41592-026-03264-x
+                  </p>
+                </article>
+              </div>
             </div>
 
             <div className="lg:pl-10">
@@ -529,7 +567,8 @@ export default function Portfolio() {
             {projects.map((project) => (
               <motion.article
                 key={project.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                transition={reduceMotion ? { duration: 0 } : undefined}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 className="group grid overflow-hidden border border-white/[0.08] bg-ink-900/70 transition-colors hover:border-steel-400/30 md:grid-cols-[0.85fr_1.15fr]"
